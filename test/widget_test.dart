@@ -1,30 +1,40 @@
-// This is a basic Flutter widget test.
-//
-// To perform an interaction with a widget in your test, use the WidgetTester
-// utility in the flutter_test package. For example, you can send tap and scroll
-// gestures. You can also use WidgetTester to find child widgets in the widget
-// tree, read text, and verify that the values of widget properties are correct.
-
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-
-import 'package:kala/main.dart';
+import 'package:kala/models/kegiatan.dart';
 
 void main() {
-  testWidgets('Counter increments smoke test', (WidgetTester tester) async {
-    // Build our app and trigger a frame.
-    await tester.pumpWidget(const MyApp());
+  group('Model Kegiatan', () {
+    test('toMap dan fromMap saling konsisten', () {
+      final asli = Kegiatan(
+        id: 1,
+        judul: 'Salat Dhuha',
+        kategori: 'ibadah',
+        jam: '08:00',
+        hari: [1, 3, 5],
+        catatan: 'Dua rakaat',
+        aktif: true,
+      );
 
-    // Verify that our counter starts at 0.
-    expect(find.text('0'), findsOneWidget);
-    expect(find.text('1'), findsNothing);
+      final hasil = Kegiatan.fromMap(asli.toMap());
 
-    // Tap the '+' icon and trigger a frame.
-    await tester.tap(find.byIcon(Icons.add));
-    await tester.pump();
+      expect(hasil.id, 1);
+      expect(hasil.judul, 'Salat Dhuha');
+      expect(hasil.kategori, 'ibadah');
+      expect(hasil.jam, '08:00');
+      expect(hasil.hari, [1, 3, 5]);
+      expect(hasil.catatan, 'Dua rakaat');
+      expect(hasil.aktif, true);
+    });
 
-    // Verify that our counter has incremented.
-    expect(find.text('0'), findsNothing);
-    expect(find.text('1'), findsOneWidget);
+    test('kegiatan nonaktif tersimpan sebagai 0', () {
+      final k = Kegiatan(
+        judul: 'Tilawah',
+        kategori: 'ibadah',
+        jam: '18:30',
+        hari: [1, 2, 3, 4, 5, 6, 7],
+        aktif: false,
+      );
+
+      expect(k.toMap()['aktif'], 0);
+    });
   });
 }
