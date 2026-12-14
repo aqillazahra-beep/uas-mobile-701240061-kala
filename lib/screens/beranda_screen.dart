@@ -39,7 +39,15 @@ class BerandaScreen extends StatelessWidget {
         icon: const Icon(Icons.add),
         label: const Text('Tambah'),
       ),
-      body: _isi(context, p, hariIni, jadwal),
+      body: Stack(
+        fit: StackFit.expand,
+        children: [
+          Image.asset('assets/images/bg_beranda.png', fit: BoxFit.cover),
+          // lapisan putih transparan supaya teks tetap terbaca
+          Container(color: Colors.white.withValues(alpha: 0.55)),
+          _isi(context, p, hariIni, jadwal),
+        ],
+      ),
     );
   }
 
