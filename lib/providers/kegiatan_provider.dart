@@ -64,10 +64,16 @@ class KegiatanProvider extends ChangeNotifier {
   Future<void> hapus(int id) =>
       _jalankan(() => _db.hapusKegiatan(id), jadwalUlang: true);
 
-  // Jadwal untuk satu tanggal, urut jam
+  // Jadwal untuk satu tanggal, urut jam (hanya kegiatan yang sudah ada pada tanggal itu)
   List<Kegiatan> kegiatanPadaTanggal(DateTime t) {
+    final tgl = _fmt.format(t);
     final list = _kegiatan
-        .where((k) => k.aktif && k.hari.contains(t.weekday))
+        .where(
+          (k) =>
+              k.aktif &&
+              k.hari.contains(t.weekday) &&
+              (k.dibuat.isEmpty || k.dibuat.compareTo(tgl) <= 0),
+        )
         .toList();
     list.sort((a, b) => a.jam.compareTo(b.jam));
     return list;

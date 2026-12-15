@@ -6,6 +6,7 @@ class Kegiatan {
   final List<int> hari; // 1 = Senin ... 7 = Minggu
   final String catatan;
   final bool aktif;
+  final String dibuat; // "yyyy-MM-dd", diisi otomatis saat tambah
 
   Kegiatan({
     this.id,
@@ -15,6 +16,7 @@ class Kegiatan {
     required this.hari,
     this.catatan = '',
     this.aktif = true,
+    this.dibuat = '',
   });
 
   Map<String, dynamic> toMap() => {
@@ -25,6 +27,7 @@ class Kegiatan {
     'hari': hari.join(','),
     'catatan': catatan,
     'aktif': aktif ? 1 : 0,
+    'dibuat': dibuat,
   };
 
   factory Kegiatan.fromMap(Map<String, dynamic> m) => Kegiatan(
@@ -39,5 +42,6 @@ class Kegiatan {
         .toList(),
     catatan: (m['catatan'] as String?) ?? '',
     aktif: (m['aktif'] as int) == 1,
+    dibuat: (m['dibuat'] as String?) ?? '',
   );
 }
