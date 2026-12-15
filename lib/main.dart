@@ -4,10 +4,12 @@ import 'package:provider/provider.dart';
 
 import 'providers/kegiatan_provider.dart';
 import 'screens/beranda_screen.dart';
+import 'services/notifikasi_service.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await initializeDateFormatting('id_ID');
+  await NotifikasiService.instance.init();
   runApp(const KalaApp());
 }
 

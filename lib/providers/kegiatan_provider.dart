@@ -4,6 +4,7 @@ import 'package:intl/intl.dart';
 import '../models/kegiatan.dart';
 import '../models/riwayat.dart';
 import '../services/database_service.dart';
+import '../services/notifikasi_service.dart';
 
 class KegiatanProvider extends ChangeNotifier {
   final _db = DatabaseService.instance;
@@ -25,6 +26,7 @@ class KegiatanProvider extends ChangeNotifier {
     _error = null;
     notifyListeners();
     await _ambilData();
+    await NotifikasiService.instance.jadwalkanUlang(_kegiatan);
     _isLoading = false;
     notifyListeners();
   }
@@ -39,19 +41,28 @@ class KegiatanProvider extends ChangeNotifier {
     }
   }
 
-  Future<void> _jalankan(Future<void> Function() aksi) async {
+  Future<void> _jalankan(
+    Future<void> Function() aksi, {
+    bool jadwalUlang = false,
+  }) async {
     try {
       await aksi();
       await _ambilData();
+      if (jadwalUlang) {
+        await NotifikasiService.instance.jadwalkanUlang(_kegiatan);
+      }
     } catch (e) {
       _error = 'Terjadi kesalahan: $e';
     }
     notifyListeners();
   }
 
-  Future<void> tambah(Kegiatan k) => _jalankan(() => _db.tambahKegiatan(k));
-  Future<void> ubah(Kegiatan k) => _jalankan(() => _db.ubahKegiatan(k));
-  Future<void> hapus(int id) => _jalankan(() => _db.hapusKegiatan(id));
+  Future<void> tambah(Kegiatan k) =>
+      _jalankan(() => _db.tambahKegiatan(k), jadwalUlang: true);
+  Future<void> ubah(Kegiatan k) =>
+      _jalankan(() => _db.ubahKegiatan(k), jadwalUlang: true);
+  Future<void> hapus(int id) =>
+      _jalankan(() => _db.hapusKegiatan(id), jadwalUlang: true);
 
   // Jadwal untuk satu tanggal, urut jam
   List<Kegiatan> kegiatanPadaTanggal(DateTime t) {
