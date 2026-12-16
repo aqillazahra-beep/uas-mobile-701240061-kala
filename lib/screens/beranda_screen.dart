@@ -7,6 +7,7 @@ import '../widgets/kegiatan_card.dart';
 import 'detail_kegiatan_screen.dart';
 import 'form_kegiatan_screen.dart';
 import 'riwayat_screen.dart';
+import 'template_screen.dart';
 
 class BerandaScreen extends StatelessWidget {
   const BerandaScreen({super.key});
@@ -21,6 +22,14 @@ class BerandaScreen extends StatelessWidget {
       appBar: AppBar(
         title: const Text('Kala'),
         actions: [
+          IconButton(
+            icon: const Icon(Icons.playlist_add),
+            tooltip: 'Template',
+            onPressed: () => Navigator.push(
+              context,
+              MaterialPageRoute(builder: (_) => const TemplateScreen()),
+            ),
+          ),
           IconButton(
             icon: const Icon(Icons.bar_chart),
             tooltip: 'Riwayat',
