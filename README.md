@@ -72,7 +72,7 @@ lib/
 Aplikasi tidak memakai login dan tidak butuh konfigurasi Firebase atau API.
 
 ## Unduh dan video
-- APK release: *(tautan GitHub Releases, diisi setelah rilis)*
+- APK release: [Kala_701240061_v1.0.0.apk](https://github.com/aqillazahra-beep/uas-mobile-701240061-kala/releases/download/v1.0.0/Kala_701240061_v1.0.0.apk)
 - Video penjelasan: *(tautan YouTube/Google Drive, diisi setelah video diunggah)*
 
 ## Sumber aset dan pustaka
