@@ -10,7 +10,7 @@ Jadwal salat, ibadah sunnah, dan kegiatan harian sering terlewat karena hanya di
 |---|---|
 | Nama | Aqilla Taslamiyah Zahra |
 | NIM | 701240061 |
-| Kelas | SI 5 (SI 5C) |
+| Kelas | SI 5 (SI 5B) |
 | Mata kuliah | Pemrograman Mobile (SIF65005) |
 | Dosen pengampu | Ahmad Nasukha, S.Hum., M.S.I |
 
