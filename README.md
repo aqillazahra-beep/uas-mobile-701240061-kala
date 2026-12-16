@@ -77,7 +77,7 @@ Aplikasi tidak memakai login dan tidak butuh konfigurasi Firebase atau API.
 
 ## Sumber aset dan pustaka
 - Logo dan ikon aplikasi: dibuat sendiri
-- Gambar latar Beranda: *(tulis alat atau sumbernya, misalnya "dibuat dengan Canva AI")*
+- Gambar latar Beranda: dibuat dengan adobe.com 
 - Semua paket dari pub.dev tercantum di bagian Teknologi
 
 ## Pengujian perangkat
