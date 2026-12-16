@@ -64,6 +64,23 @@ class KegiatanProvider extends ChangeNotifier {
   Future<void> hapus(int id) =>
       _jalankan(() => _db.hapusKegiatan(id), jadwalUlang: true);
 
+  // Tambah beberapa kegiatan sekaligus, notifikasi dijadwalkan sekali saja
+  Future<int> tambahBanyak(List<Kegiatan> daftar) async {
+    var berhasil = 0;
+    try {
+      for (final k in daftar) {
+        await _db.tambahKegiatan(k);
+        berhasil++;
+      }
+      await _ambilData();
+      await NotifikasiService.instance.jadwalkanUlang(_kegiatan);
+    } catch (e) {
+      _error = 'Terjadi kesalahan: $e';
+    }
+    notifyListeners();
+    return berhasil;
+  }
+
   // Jadwal untuk satu tanggal, urut jam (hanya kegiatan yang sudah ada pada tanggal itu)
   List<Kegiatan> kegiatanPadaTanggal(DateTime t) {
     final tgl = _fmt.format(t);
