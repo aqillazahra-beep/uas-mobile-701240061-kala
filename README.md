@@ -76,8 +76,8 @@ Aplikasi tidak memakai login dan tidak butuh konfigurasi Firebase atau API.
 - Video penjelasan: *(tautan YouTube/Google Drive, diisi setelah video diunggah)*
 
 ## Sumber aset dan pustaka
-- Logo dan ikon aplikasi: dibuat sendiri
-- Gambar latar Beranda: dibuat dengan adobe.com 
+- Logo dan ikon aplikasi: dibuat dengan Adobe Express (Logo Maker), adobe.com
+- Gambar latar Beranda: dibuat dengan fitur pembuatan gambar AI dari Adobe, adobe.com
 - Semua paket dari pub.dev tercantum di bagian Teknologi
 
 ## Pengujian perangkat
