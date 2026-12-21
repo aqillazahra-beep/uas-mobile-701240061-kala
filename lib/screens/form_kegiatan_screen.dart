@@ -74,17 +74,36 @@ class _FormKegiatanScreenState extends State<FormKegiatanScreen> {
     });
     if (!valid || _jam == null || _hari.isEmpty) return;
 
+    final provider = context.read<KegiatanProvider>();
+
+    // cegah kegiatan ganda (nama dan jam sama)
+    final judulBaru = _judul.text.trim().toLowerCase();
+    final jamBaru = _formatJam(_jam!);
+    final duplikat = provider.semuaKegiatan.any(
+      (k) =>
+          k.id != widget.kegiatan?.id &&
+          k.judul.toLowerCase() == judulBaru &&
+          k.jam == jamBaru,
+    );
+    if (duplikat) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text('Kegiatan dengan nama dan jam yang sama sudah ada'),
+        ),
+      );
+      return;
+    }
+
     final data = Kegiatan(
       id: widget.kegiatan?.id,
       judul: _judul.text.trim(),
       kategori: _kategori,
-      jam: _formatJam(_jam!),
+      jam: jamBaru,
       hari: (_hari.toList()..sort()),
       catatan: _catatan.text.trim(),
       aktif: widget.kegiatan?.aktif ?? true,
     );
 
-    final provider = context.read<KegiatanProvider>();
     if (_modeUbah) {
       await provider.ubah(data);
     } else {
